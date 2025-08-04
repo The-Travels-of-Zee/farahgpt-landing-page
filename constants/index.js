@@ -81,7 +81,7 @@ export const homeHowItWorks = {
 
 export const appBanner = {
   id: "app-banner",
-  title: "Download Our Mobile App Today!",
+  title: "Download FarahGPT App Today!",
   subtitle:
     "Unlock the full potential of our services with seamless access at your fingertips. Stay connected, informed, and in control wherever you are.",
   screenshots: [
