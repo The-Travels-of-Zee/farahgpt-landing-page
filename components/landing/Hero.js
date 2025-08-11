@@ -3,7 +3,7 @@ import IPhoneFrame from "@/components/landing/IPhoneFrame";
 import { motion } from "@/lib/motion";
 import Link from "next/link";
 import clsx from "clsx";
-import { appBanner } from "@/constants";
+import { heroSection } from "@/constants";
 
 function Hero() {
   return (
@@ -99,13 +99,23 @@ function Hero() {
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16 py-12 sm:py-16 lg:py-24">
           {/* LEFT: Content */}
           <div className="flex-1 text-center lg:text-left w-full">
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="mx-auto w-full flex justify-center lg:justify-start items-center h-8 md:h-12 mb-4"
+            >
+              <img src="/misc/wreath-left.webp" className="h-full" />
+              <p className="text-lg lg:text-2xl font-black text-gray-500 whitespace-pre mx-2">Editor's Choice</p>
+              <img src="/misc/wreath-right.webp" className="h-full" />
+            </motion.div>
+
             <motion.h1
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-roboto font-bold mb-4 sm:mb-6 leading-tight"
             >
-              {appBanner.title}
+              {heroSection.title}
             </motion.h1>
 
             <motion.p
@@ -114,7 +124,7 @@ function Hero() {
               transition={{ delay: 0.5 }}
               className="text-(--dark)/70 text-base sm:text-lg mb-6 sm:mb-8 whitespace-pre-wrap max-w-xl mx-auto lg:mx-0"
             >
-              {appBanner.subtitle}
+              {heroSection.subtitle}
             </motion.p>
 
             {/* Store Buttons + Live */}
@@ -125,7 +135,7 @@ function Hero() {
               className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4"
             >
               <div className="flex items-center gap-3 sm:gap-4">
-                {appBanner.googlePlayLink && (
+                {heroSection.googlePlayLink && (
                   <Link
                     href="https://play.google.com/store/apps/details?id=com.app.farahgpt"
                     target="_blank"
@@ -135,7 +145,7 @@ function Hero() {
                     <img src="/stores/google-play.svg" alt="Google Play" className="h-12 sm:h-14" />
                   </Link>
                 )}
-                {appBanner.appStoreLink && (
+                {heroSection.appStoreLink && (
                   <Link
                     href="https://apps.apple.com/us/app/farahgpt/id6746275409"
                     target="_blank"
@@ -156,47 +166,44 @@ function Hero() {
               </div>
             </motion.div>
           </div>
-
-          {/* RIGHT: Screenshots */}
+          {/* RIGHT: Screenshots */} {/* Desktop: Show all screenshots with layered effect */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5 }}
-            className="flex-1 flex justify-center items-center relative w-full"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.4 }}
+            className="relative flex-1 flex justify-center"
           >
-            {/* Mobile: Show only first screenshot */}
-            <div className="block lg:hidden">
+            {heroSection.screenshots.map((src, index) => (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                className="w-full max-w-[280px] sm:max-w-[320px]"
-                style={{ height: "auto" }}
+                key={index}
+                variants={{
+                  hidden: {
+                    scale: index > 0 ? 0.9 : 1,
+                    opacity: 0,
+                    rotate: 0,
+                  },
+                  visible: {
+                    scale: index > 0 ? 0.9 : 1,
+                    opacity: 1,
+                    rotate: index === 0 ? 0 : index === 1 ? "-30deg" : "30deg",
+                  },
+                }}
+                transition={{
+                  stiffness: 150,
+                  mass: 0.5,
+                  type: "tween",
+                  delay: index > 0 ? 0.8 : 0.5,
+                }}
+                className={clsx(
+                  "h-[30rem]",
+                  index === 0 && "relative z-20 block",
+                  index === 1 && "absolute origin-bottom-left hidden xl:block",
+                  index === 2 && "absolute origin-bottom-right hidden xl:block"
+                )}
               >
-                <IPhoneFrame src={appBanner.screenshots[0]} />
+                <IPhoneFrame src={src} />
               </motion.div>
-            </div>
-
-            {/* Desktop: Show all screenshots with layered effect */}
-            <div className="hidden lg:block relative h-[34rem] w-full">
-              {appBanner.screenshots.map((src, index) => (
-                <motion.div
-                  key={index}
-                  className={clsx(
-                    "absolute transition-all duration-500",
-                    index === 0 && "z-30 scale-105 left-1/2 transform -translate-x-1/2",
-                    index === 1 && "z-20 rotate-[-15deg] left-0 top-4",
-                    index === 2 && "z-10 rotate-[15deg] right-0 top-4"
-                  )}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6 + index * 0.2 }}
-                  style={{ height: "34rem" }}
-                >
-                  <IPhoneFrame src={src} />
-                </motion.div>
-              ))}
-            </div>
+            ))}
           </motion.div>
         </div>
       </div>

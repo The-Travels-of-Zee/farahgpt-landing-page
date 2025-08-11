@@ -79,6 +79,20 @@ export const homeHowItWorks = {
   ],
 };
 
+export const heroSection = {
+  id: "app-banner",
+  title: "Download FarahGPT App Today!",
+  subtitle:
+    "Unlock the full potential of our services with seamless access at your fingertips. Stay connected, informed, and in control wherever you are.",
+  screenshots: [
+    "/screenshots/farahgpt-course.webp",
+    "/screenshots/create-user-account.webp",
+    "/screenshots/pricing-tiers.webp",
+  ],
+  appStoreLink: "https://apps.apple.com/us/app/google/id284815942",
+  googlePlayLink: "https://play.google.com/store/apps/details?id=com.google.android.googlequicksearchbox",
+};
+
 export const appBanner = {
   id: "app-banner",
   title: "Download FarahGPT App Today!",
