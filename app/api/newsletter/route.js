@@ -1,3 +1,5 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+
 export async function POST(req) {
   try {
     // Parse the request body to get the email
@@ -5,7 +7,7 @@ export async function POST(req) {
     const email = body.email;
     const type = body.type;
 
-    if (!email) {
+    if (typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return new Response(JSON.stringify({ error: "Email is required" }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
@@ -14,6 +16,14 @@ export async function POST(req) {
 
     // Log the email to verify we're getting it correctly
     // console.log("Subscribing email:", email);
+
+    if (process.env.NODE_ENV === "production") {
+      const { env } = await getCloudflareContext({ async: true });
+      if (!env.NEWSLETTER_RATE_LIMITER) return Response.json({ error: "Newsletter unavailable" }, { status: 503 });
+      const ip = req.headers.get("CF-Connecting-IP") || "unknown";
+      const { success } = await env.NEWSLETTER_RATE_LIMITER.limit({ key: ip });
+      if (!success) return Response.json({ error: "Too many requests" }, { status: 429 });
+    }
 
     // Email Octopus API details
     const API_KEY = process.env.EMAIL_OCTOPUS_API_KEY;

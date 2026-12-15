@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "farahgpt-landing",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "farahgpt-landing"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "NEWSLETTER_RATE_LIMITER",
+      "namespace_id": "72840158",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
